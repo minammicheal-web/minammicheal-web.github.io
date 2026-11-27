@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>M3 Studio · رسائل العملاء</title>
+<title>M3 Studio · Customer inbox</title>
 <meta name="theme-color" content="#0B1F4D">
 <link rel="icon" href="m3-icon-64.png">
 <link rel="apple-touch-icon" href="m3-icon-192.png">
@@ -87,15 +87,15 @@ input.in{width:100%;border:1px solid var(--line);border-radius:12px;background:t
 <body>
 <div id="login" hidden>
   <img src="m3-lockup.png" alt="M3 Studio by Eng. Mina Mounir">
-  <p>صفحة رسائل العملاء: الشكاوى والمقترحات اللي جاية من كل التطبيقات.</p>
-  <button class="gbtn" id="gin"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بحساب جوجل</button>
+  <p>Complaints and suggestions from all your apps, in one place.</p>
+  <button class="gbtn" id="gin"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button>
   <div class="err" id="lerr"></div>
 </div>
 <div id="app" hidden>
-<header><img class="lk" src="m3-lockup.png" alt="M3 Studio"><div class="sp"></div><div class="me" id="me"></div><button class="ib" id="out">خروج</button></header>
+<header><img class="lk" src="m3-lockup.png" alt="M3 Studio"><div class="sp"></div><div class="me" id="me"></div><button class="ib" id="out">Sign out</button></header>
 <main>
   <div class="stats" id="stats"></div>
-  <div class="bar"><input class="srch" id="q" placeholder="دوّر بالعنوان، الاسم، الموبايل أو الإيميل"></div>
+  <div class="bar"><input class="srch" id="q" placeholder="Search by title, name, phone or email"></div>
   <div class="bar"><div class="chips" id="kinds"></div><div class="chips" id="apps"></div></div>
   <div class="list" id="list"></div>
 </main>
@@ -114,10 +114,10 @@ const GH = 'minammicheal-web';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); };
-const ST = { new: 'جديدة', working: 'بشتغل عليها', done: 'اتحلّت' };
-const KD = { complaint: ['😟', 'شكوى'], suggestion: ['💡', 'مقترح'] };
-const ago = d => { if (!d) return ''; const s = (Date.now() - d) / 1000; if (s < 60) return 'دلوقتي'; if (s < 3600) return 'من ' + Math.floor(s / 60) + ' دقيقة'; if (s < 86400) return 'من ' + Math.floor(s / 3600) + ' ساعة'; if (s < 86400 * 7) return 'من ' + Math.floor(s / 86400) + ' يوم'; return new Date(d).toLocaleDateString('ar-EG'); };
-const fmtD = d => d ? new Date(d).toLocaleString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+const ST = { new: 'New', working: 'In progress', done: 'Resolved' };
+const KD = { complaint: ['😟', 'Complaint'], suggestion: ['💡', 'Suggestion'] };
+const ago = d => { if (!d) return ''; const s = (Date.now() - d) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 86400 * 7) return Math.floor(s / 86400) + ' d ago'; return new Date(d).toLocaleDateString('en-GB'); };
+const fmtD = d => d ? new Date(d).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
 const appOf = r => APPS[r.appId] || APPS[r.repo] || { name: r.app || r.appId || '—', repo: r.repo || r.appId };
 const waNum = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '20' + d.slice(1); else if (d.length === 10 && d.startsWith('1')) d = '20' + d; return d; };
 
@@ -127,10 +127,10 @@ const DEMO = new URLSearchParams(location.search).has('demo');
 if (DEMO) {
   const now = Date.now(), H = 3600e3;
   let rows = [
-    { id: 'a1', kind: 'complaint', title: 'الباركود مش بيطبع على طابعة 40×25', text: 'لما بختار مقاس 40×25 الملف بيطلع فاضي.\nجربت أكتر من مرة.', app: 'DayFit Store', appId: 'store', repo: 'store', ver: '1.14', device: 'Samsung SM-A546E', android: '14', name: 'أحمد علي', phone: '01012345678', email: '', status: 'new', created: now - 2 * H, hasVoice: true, voiceSec: 14, photos: 2, lang: 'ar' },
+    { id: 'a1', kind: 'complaint', title: 'Barcode won’t print on 40×25 labels', text: 'When I pick 40×25 the file comes out empty.\nTried several times.', app: 'DayFit Store', appId: 'store', repo: 'store', ver: '1.14', device: 'Samsung SM-A546E', android: '14', name: 'Ahmed Ali', phone: '01012345678', email: '', status: 'new', created: now - 2 * H, hasVoice: true, voiceSec: 14, photos: 2, lang: 'ar' },
     { id: 'a2', kind: 'suggestion', title: 'Add a weekly summary notification', text: 'It would be great to get a summary every Friday.', app: 'Expenses', appId: 'expenses', repo: 'expenses', ver: '1.31', device: 'Xiaomi 2201117TG', android: '13', name: 'Sara', phone: '', email: 'sara@example.com', status: 'working', created: now - 26 * H, photos: 0, lang: 'en' },
-    { id: 'a3', kind: 'complaint', title: 'التنبيه بيرن متأخر 5 دقايق', text: '', app: 'Medicine', appId: 'medicine', repo: 'medicine', ver: '1.22', device: 'OPPO CPH2219', android: '12', name: 'مدام هالة', phone: '01122233344', email: 'hala@example.com', status: 'done', created: now - 80 * H, photos: 1, lang: 'ar', notifiedVer: 'v23' },
-    { id: 'a4', kind: 'suggestion', title: 'مزامنة مع جوجل كالندر', text: 'لو المهام تظهر في الكالندر.', app: 'Planner', appId: 'planner', repo: 'planner', ver: '1.40', device: 'Pixel 7', android: '15', name: 'كريم', phone: '01555555555', email: '', status: 'new', created: now - 5 * H, photos: 0, lang: 'ar' }];
+    { id: 'a3', kind: 'complaint', title: 'Reminder rings 5 minutes late', text: '', app: 'Medicine', appId: 'medicine', repo: 'medicine', ver: '1.22', device: 'OPPO CPH2219', android: '12', name: 'Hala', phone: '01122233344', email: 'hala@example.com', status: 'done', created: now - 80 * H, photos: 1, lang: 'ar', notifiedVer: 'v23' },
+    { id: 'a4', kind: 'suggestion', title: 'Sync with Google Calendar', text: 'Show tasks in my calendar.', app: 'Planner', appId: 'planner', repo: 'planner', ver: '1.40', device: 'Pixel 7', android: '15', name: 'Karim', phone: '01555555555', email: '', status: 'new', created: now - 5 * H, photos: 0, lang: 'ar' }];
   const sub = new Set(), fire = () => sub.forEach(f => f(rows.slice()));
   const svg = c => 'data:image/svg+xml;base64,' + btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="800"><rect width="400" height="800" fill="${c}"/><rect x="30" y="60" width="340" height="60" rx="14" fill="#fff" opacity=".8"/></svg>`);
   DB = {
@@ -167,17 +167,17 @@ function view() {
 }
 function render() {
   const c = s => ROWS.filter(r => r.status === s).length;
-  $('#stats').innerHTML = [['new', 'جديدة'], ['working', 'بشتغل عليها'], ['done', 'اتحلّت'], ['', 'الكل']].map(([k, l]) => `<button class="st${F.st === k ? ' on' : ''}" data-st="${k}"><b>${k ? c(k) : ROWS.length}</b><span>${l}</span></button>`).join('');
-  $('#kinds').innerHTML = [['', 'الكل'], ['complaint', '😟 شكاوى'], ['suggestion', '💡 مقترحات']].map(([k, l]) => `<button class="chip${F.kind === k ? ' on' : ''}" data-kind="${k}">${l}</button>`).join('');
+  $('#stats').innerHTML = [['new', 'New'], ['working', 'In progress'], ['done', 'Resolved'], ['', 'All']].map(([k, l]) => `<button class="st${F.st === k ? ' on' : ''}" data-st="${k}"><b>${k ? c(k) : ROWS.length}</b><span>${l}</span></button>`).join('');
+  $('#kinds').innerHTML = [['', 'All'], ['complaint', '😟 Complaints'], ['suggestion', '💡 Suggestions']].map(([k, l]) => `<button class="chip${F.kind === k ? ' on' : ''}" data-kind="${k}">${l}</button>`).join('');
   const apps = [...new Set(ROWS.map(r => r.appId || r.repo).filter(Boolean))];
-  $('#apps').innerHTML = apps.length > 1 ? [['', 'كل التطبيقات']].concat(apps.map(a => [a, appOf({ appId: a }).name])).map(([k, l]) => `<button class="chip${F.app === k ? ' on' : ''}" data-app="${esc(k)}">${esc(l)}</button>`).join('') : '';
+  $('#apps').innerHTML = apps.length > 1 ? [['', 'All apps']].concat(apps.map(a => [a, appOf({ appId: a }).name])).map(([k, l]) => `<button class="chip${F.app === k ? ' on' : ''}" data-app="${esc(k)}">${esc(l)}</button>`).join('') : '';
   const v = view();
   $('#list').innerHTML = v.length ? v.map(r => `<button class="it${r.status === 'new' ? ' new' : ''}" data-id="${esc(r.id)}">
     <div class="kd ${esc(r.kind)}">${(KD[r.kind] || ['✉️'])[0]}</div>
-    <div><h3>${esc(r.title || '(من غير عنوان)')}</h3><div class="m"><span class="app">${esc(appOf(r).name)}${r.ver ? ' · v' + esc(r.ver) : ''}</span><span>👤 ${esc(r.name || '—')}</span>${r.phone ? `<span dir="ltr">📞 ${esc(r.phone)}</span>` : ''}${r.email ? `<span dir="ltr">✉️ ${esc(r.email)}</span>` : ''}${r.hasVoice ? `<span>🎤 ${r.voiceSec || ''}ث</span>` : ''}${r.photos ? `<span>🖼 ${r.photos}</span>` : ''}</div></div>
+    <div><h3>${esc(r.title || '(no title)')}</h3><div class="m"><span class="app">${esc(appOf(r).name)}${r.ver ? ' · v' + esc(r.ver) : ''}</span><span>👤 ${esc(r.name || '—')}</span>${r.phone ? `<span dir="ltr">📞 ${esc(r.phone)}</span>` : ''}${r.email ? `<span dir="ltr">✉️ ${esc(r.email)}</span>` : ''}${r.hasVoice ? `<span>🎤 ${r.voiceSec || ''}s</span>` : ''}${r.photos ? `<span>🖼 ${r.photos}</span>` : ''}</div></div>
     <div class="r"><span class="pill p-${esc(r.status)}">${ST[r.status] || esc(r.status)}</span><div style="margin-top:6px">${ago(r.created)}</div></div></button>`).join('')
-    : `<div class="empty">${ROWS.length ? 'مفيش رسائل بالفلتر ده' : 'لسه مفيش رسائل — أول ما حد يبعت من أي تطبيق هتظهر هنا على طول'}</div>`;
-  document.title = (c('new') ? `(${c('new')}) ` : '') + 'M3 Studio · رسائل العملاء';
+    : `<div class="empty">${ROWS.length ? 'No messages match this filter' : 'No messages yet — they appear here as soon as someone sends one from any app'}</div>`;
+  document.title = (c('new') ? `(${c('new')}) ` : '') + 'M3 Studio · Customer inbox';
   if (OPEN && !ROWS.some(r => r.id === OPEN)) closeDt();
 }
 document.addEventListener('click', e => {
@@ -206,58 +206,58 @@ function msgFor(r, rel, notes) {
 async function openDt(id) {
   const r = ROWS.find(x => x.id === id); if (!r) return; OPEN = id;
   const a = appOf(r), k = KD[r.kind] || ['✉️', r.kind];
-  $('#dt').innerHTML = `<div class="gr"></div><div class="dh"><div class="kd ${esc(r.kind)}">${k[0]}</div><h2>${esc(r.title || '(من غير عنوان)')}</h2><button class="x" data-x>✕</button></div>
+  $('#dt').innerHTML = `<div class="gr"></div><div class="dh"><div class="kd ${esc(r.kind)}">${k[0]}</div><h2>${esc(r.title || '(no title)')}</h2><button class="x" data-x>✕</button></div>
   <div class="m muted" style="margin:6px 0 0"><span class="pill p-${esc(r.kind)}">${k[1]}</span> · <span class="app">${esc(a.name)}${r.ver ? ' · v' + esc(r.ver) : ''}</span> · ${esc(fmtD(r.created))}</div>
-  <div class="sec"><div class="t">الحالة</div><div class="seg">${['new', 'working', 'done'].map(s => `<button data-set="${s}" class="${r.status === s ? 'on' : ''}">${ST[s]}</button>`).join('')}</div></div>
-  ${r.text ? `<div class="sec"><div class="t">التفاصيل</div><div class="box">${esc(r.text)}</div></div>` : ''}
-  <div class="sec" id="media">${r.hasVoice || r.photos ? '<div class="muted">بيحمّل الصوت والصور…</div>' : ''}</div>
-  <div class="sec"><div class="t">العميل</div><div class="kv"><span>الاسم</span><b>${esc(r.name || '—')}</b>${r.phone ? `<span>الموبايل</span><b dir="ltr" style="text-align:right">${esc(r.phone)}</b>` : ''}${r.email ? `<span>الإيميل</span><b dir="ltr" style="text-align:right">${esc(r.email)}</b>` : ''}<span>الجهاز</span><span>${esc(r.device || '')}${r.android ? ' · Android ' + esc(r.android) : ''}</span>${r.notifiedVer ? `<span>اتبعتله</span><span>✅ ${esc(r.notifiedVer)}</span>` : ''}</div>
-  <div class="btns" style="margin-top:10px">${r.phone ? `<a class="btn wa" target="_blank" href="https://wa.me/${waNum(r.phone)}">واتساب</a><a class="btn" href="tel:${esc(r.phone)}">📞 اتصال</a>` : ''}${r.email ? `<a class="btn" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('M3 Studio · ' + a.name + ' · ' + (r.title || ''))}">✉️ إيميل</a>` : ''}</div></div>
-  <div class="sec"><div class="t">ابعتله النسخة الجديدة مع What's new</div><div class="muted" id="rel">بيجيب آخر نسخة من GitHub…</div>
-    <textarea class="tx" id="notes" placeholder="اكتب الجديد في النسخة — كل سطر نقطة" style="min-height:80px;margin-top:8px"></textarea>
+  <div class="sec"><div class="t">Status</div><div class="seg">${['new', 'working', 'done'].map(s => `<button data-set="${s}" class="${r.status === s ? 'on' : ''}">${ST[s]}</button>`).join('')}</div></div>
+  ${r.text ? `<div class="sec"><div class="t">Details</div><div class="box">${esc(r.text)}</div></div>` : ''}
+  <div class="sec" id="media">${r.hasVoice || r.photos ? '<div class="muted">Loading voice and photos…</div>' : ''}</div>
+  <div class="sec"><div class="t">Customer</div><div class="kv"><span>Name</span><b>${esc(r.name || '—')}</b>${r.phone ? `<span>Mobile</span><b dir="ltr" style="text-align:left">${esc(r.phone)}</b>` : ''}${r.email ? `<span>Email</span><b dir="ltr" style="text-align:left">${esc(r.email)}</b>` : ''}<span>Device</span><span>${esc(r.device || '')}${r.android ? ' · Android ' + esc(r.android) : ''}</span>${r.notifiedVer ? `<span>Notified</span><span>✅ ${esc(r.notifiedVer)}</span>` : ''}</div>
+  <div class="btns" style="margin-top:10px">${r.phone ? `<a class="btn wa" target="_blank" href="https://wa.me/${waNum(r.phone)}">WhatsApp</a><a class="btn" href="tel:${esc(r.phone)}">📞 Call</a>` : ''}${r.email ? `<a class="btn" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('M3 Studio · ' + a.name + ' · ' + (r.title || ''))}">✉️ Email</a>` : ''}</div></div>
+  <div class="sec"><div class="t">Send the new version with What's new</div><div class="muted" id="rel">Getting the latest release from GitHub…</div>
+    <textarea class="tx" id="notes" placeholder="What's new in this version — one point per line" style="min-height:80px;margin-top:8px"></textarea>
     <textarea class="tx" id="msg" style="margin-top:8px"></textarea>
-    <div class="btns" style="margin-top:8px">${r.phone ? '<button class="btn wa" data-send="wa">ابعت واتساب</button>' : ''}${r.email ? '<button class="btn f" data-send="mail">ابعت إيميل</button>' : ''}<button class="btn" data-send="copy">نسخ الرسالة</button></div></div>
-  <div class="sec"><div class="t">ملاحظة ليك (مش بتتبعت للعميل)</div><input class="in" id="note" value="${esc(r.note || '')}" placeholder="مثلاً: اتصلّح في v15"></div>
-  <div class="sec btns"><button class="btn dan" data-del>🗑 امسح الرسالة</button></div>`;
+    <div class="btns" style="margin-top:8px">${r.phone ? '<button class="btn wa" data-send="wa">Send on WhatsApp</button>' : ''}${r.email ? '<button class="btn f" data-send="mail">Send by email</button>' : ''}<button class="btn" data-send="copy">Copy message</button></div></div>
+  <div class="sec"><div class="t">Private note (not sent to the customer)</div><input class="in" id="note" value="${esc(r.note || '')}" placeholder="e.g. fixed in v15"></div>
+  <div class="sec btns"><button class="btn dan" data-del>🗑 Delete message</button></div>`;
   $('#ov').classList.add('on'); document.body.style.overflow = 'hidden'; history.pushState({ dt: 1 }, '');
   if (r.status === 'new' && !r.seen) DB.update(r.id, { seen: true }).catch(() => { });
   const rel = await release(a.repo || r.appId); if (OPEN !== id) return;
-  $('#rel').innerHTML = rel ? `آخر نسخة: <b>${esc(rel.tag)}</b> · ${esc(new Date(rel.at).toLocaleDateString('ar-EG'))} · <a href="${esc(rel.url)}" target="_blank">اللينك</a>` : 'مقدرتش أجيب آخر نسخة — اكتب اللينك بإيدك في الرسالة';
+  $('#rel').innerHTML = rel ? `Latest release: <b>${esc(rel.tag)}</b> · ${esc(new Date(rel.at).toLocaleDateString('en-GB'))} · <a href="${esc(rel.url)}" target="_blank">link</a>` : 'Couldn’t get the latest release — add the link to the message yourself';
   $('#notes').value = rel && rel.notes ? rel.notes : ''; const upd = () => $('#msg').value = msgFor(r, rel, $('#notes').value); upd(); $('#notes').oninput = upd;
   $('#dt').onclick = async e => {
     const b = e.target.closest('[data-set],[data-send],[data-del],[data-x],.ph img'); if (!b) return;
     if (b.dataset.x != null) return history.back();
     if (b.matches('.ph img')) { $('#zoom img').src = b.src; $('#zoom').classList.add('on'); return; }
-    if (b.dataset.set) { await DB.update(r.id, { status: b.dataset.set }); toast('الحالة: ' + ST[b.dataset.set]); return openDtKeep(r.id); }
+    if (b.dataset.set) { await DB.update(r.id, { status: b.dataset.set }); toast('Status: ' + ST[b.dataset.set]); return openDtKeep(r.id); }
     if (b.dataset.send) {
       const m = $('#msg').value;
       if (b.dataset.send === 'wa') window.open(`https://wa.me/${waNum(r.phone)}?text=${encodeURIComponent(m)}`, '_blank');
       else if (b.dataset.send === 'mail') location.href = `mailto:${r.email}?subject=${encodeURIComponent((r.lang === 'en' ? 'New version of ' : 'نسخة جديدة من ') + a.name)}&body=${encodeURIComponent(m)}`;
-      else { await navigator.clipboard.writeText(m).catch(() => { }); toast('اتنسخت'); return; }
-      await DB.update(r.id, { notifiedVer: rel ? rel.tag : 'yes', status: 'done' }); toast('اتعلّمت إنها اتبعتت واتحلّت');
+      else { await navigator.clipboard.writeText(m).catch(() => { }); toast('Copied'); return; }
+      await DB.update(r.id, { notifiedVer: rel ? rel.tag : 'yes', status: 'done' }); toast('Marked as sent and resolved');
     }
-    if (b.dataset.del != null && confirmDel()) { await DB.remove(r.id); toast('اتمسحت'); history.back(); }
+    if (b.dataset.del != null && confirmDel()) { await DB.remove(r.id); toast('Deleted'); history.back(); }
   };
   $('#note').onchange = e => DB.update(r.id, { note: e.target.value });
   const ms = await DB.media(id).catch(() => []); if (OPEN !== id) return;
   const v = ms.filter(m => m.kind === 'voice'), p = ms.filter(m => m.kind === 'img');
-  $('#media').innerHTML = (v.length ? `<div class="t">رسالة صوتية</div>${v.map(m => `<audio controls src="${m.src}"></audio>`).join('')}` : '') + (p.length ? `<div class="t" style="margin-top:12px">الصور</div><div class="ph">${p.map(m => `<img src="${m.src}" alt="">`).join('')}</div>` : '');
+  $('#media').innerHTML = (v.length ? `<div class="t">Voice message</div>${v.map(m => `<audio controls src="${m.src}"></audio>`).join('')}` : '') + (p.length ? `<div class="t" style="margin-top:12px">Photos</div><div class="ph">${p.map(m => `<img src="${m.src}" alt="">`).join('')}</div>` : '');
 }
 function openDtKeep(id) { const n = $('#notes') && $('#notes').value; history.replaceState(null, ''); OPEN = null; $('#ov').classList.remove('on'); history.back(); setTimeout(() => openDt(id).then(() => { if (n != null && $('#notes')) { $('#notes').value = n; $('#notes').oninput(); } }), 30); }
-let delArm = 0; function confirmDel() { if (Date.now() - delArm < 3000) return true; delArm = Date.now(); toast('دوس تاني علشان تمسح'); return false; }
+let delArm = 0; function confirmDel() { if (Date.now() - delArm < 3000) return true; delArm = Date.now(); toast('Tap again to delete'); return false; }
 function closeDt() { OPEN = null; $('#ov').classList.remove('on'); document.body.style.overflow = ''; }
 addEventListener('popstate', () => { if ($('#zoom').classList.contains('on')) { $('#zoom').classList.remove('on'); return; } closeDt(); });
 $('#ov').addEventListener('click', e => { if (e.target.id === 'ov') history.back(); });
 $('#zoom').addEventListener('click', () => $('#zoom').classList.remove('on'));
 
 /* ====== auth ====== */
-$('#gin').onclick = () => DB.signIn().catch(e => $('#lerr').textContent = 'مقدرتش تدخل: ' + (e.code || e.message));
+$('#gin').onclick = () => DB.signIn().catch(e => $('#lerr').textContent = 'Sign-in failed: ' + (e.code || e.message));
 $('#out').onclick = () => DB.signOut();
 DB.onAuth(u => {
   $('#login').hidden = !!u; $('#app').hidden = !u;
   if (!u) { if (unwatch) unwatch(); unwatch = null; ROWS = []; return; }
   $('#me').innerHTML = (u.photoURL ? `<img src="${esc(u.photoURL)}" alt="">` : '') + `<span>${esc(u.email || '')}</span>`;
-  unwatch = DB.watch(rows => { ROWS = rows; render(); }, e => { $('#list').innerHTML = `<div class="empty">الحساب ده مش مسموح له يقرا الرسائل (${esc(e.code || e.message)}).<br>ادخل بالإيميل اللي في قواعد Firestore.</div>`; });
+  unwatch = DB.watch(rows => { ROWS = rows; render(); }, e => { $('#list').innerHTML = `<div class="empty">This account isn’t allowed to read messages (${esc(e.code || e.message)}).<br>Sign in with the email in the Firestore rules.</div>`; });
   render();
 });
 </script>
